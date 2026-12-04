@@ -1,0 +1,67 @@
+# readme-kit spec · colours from skills/weekly-video/assets/report_shell.html (light theme --brand #b9761a, --brand2 #0f8a80)
+name: FLOWGT Weekly Video
+kicker: 每周最佳视频 · Claude Code skill
+glyph: "▶"
+tagline: "One video a week, turned into a report you can replay: the best points first, and every claim has a button that jumps to the exact second it was said."
+tags: [timestamp play buttons, conclusions first, editor notes kept apart, dark + light, GitHub Pages]
+colors:
+  primary: "#b9761a"
+  accent: "#0f8a80"
+
+architecture:
+  title: A video goes in, a replayable HTML report comes out
+  columns:
+    - title: Input
+      arrow: fetched by
+      items:
+        - {name: A video link, note: "YouTube, Bilibili or your own recording"}
+        - {name: Official subtitles, note: "Used first. No subtitles? Transcribed on your own Mac."}
+    - title: The skill
+      arrow: writes
+      items:
+        - {name: fetch.sh / merge.sh, note: "Get title, subtitles and an H.264 video. merge.sh joins several videos into one."}
+        - {name: srt_to_blocks.py, note: "Squeezes ~2,600 subtitle lines into ~200 readable 20-second blocks"}
+        - {name: SKILL.md + report_shell.html, note: "The writing rules and the page shell with the player", highlight: true}
+        - {name: check_report.py, note: "Checks every timestamp before publishing"}
+    - title: Output
+      items:
+        - {name: YYYY/date_topic/index.html, note: "One self-contained report per issue", highlight: true}
+        - {name: index.html on GitHub Pages, note: "The list of all issues, for sharing"}
+  caption: The video and full transcript stay on your computer (git ignores them). Only the report is published.
+
+flow:
+  title: Making one issue
+  steps:
+    - {title: Pick a video, text: "One video a week that is worth a learner's time."}
+    - {title: Fetch, text: "fetch.sh saves meta.txt, transcript.srt and media/video.mp4."}
+    - {title: Read in blocks, text: "srt_to_blocks.py turns the transcript into 20-second blocks."}
+    - {title: Write, text: "Claude Code follows SKILL.md: conclusions first, a timestamp on each."}
+    - {title: Check + publish, text: "check_report.py passes, then add a card to index.html."}
+
+stats:
+  title: The two published issues
+  tiles:
+    - {value: "2", label: "issues published (Aug and Sep 2026)"}
+    - {value: "8 + 8", label: "top conclusions, one card each"}
+    - {value: "2,617 → 214", label: "subtitle lines → 20-second blocks (issue 01)"}
+    - {value: "0", label: "recordings uploaded to any service"}
+  bars_title: "Play buttons in each report, checked by check_report.py"
+  bars:
+    - {label: "01 · Job hunting in the AI era (81 min)", value: 96, highlight: true}
+    - {label: "02 · LeetCode: mindset, then method (20 min)", value: 83}
+  unit: ""
+  source: "check_report.py and srt_to_blocks.py run on both issues and their local transcripts; conclusion counts from index.html."
+
+terminal:
+  title: Checking both reports before publishing
+  lines:
+    - "$ python3 skills/weekly-video/scripts/check_report.py \\"
+    - "    2026/2026-08-28_ethan-jobright/index.html 2026/2026-08-28_ethan-jobright/transcript.srt"
+    - "播放按钮 96 个 · 小节 12 个 · 视频 81 分钟"
+    - "✅ 自检通过"
+    - "$ python3 skills/weekly-video/scripts/check_report.py \\"
+    - "    2026/2026-09-04_tumei-leetcode/index.html 2026/2026-09-04_tumei-leetcode/transcript.srt"
+    - "播放按钮 83 个 · 小节 11 个 · 视频 20 分钟"
+    - "✅ 自检通过"
+    - "$ python3 skills/weekly-video/scripts/srt_to_blocks.py 2026/2026-08-28_ethan-jobright/transcript.srt | wc -l"
+    - "     214"
