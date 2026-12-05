@@ -48,7 +48,7 @@ On the GitHub repository page an `.html` file shows as source code. **To share a
 **To make your own issue with the skill:**
 
 ```bash
-git clone https://github.com/GabrielPower1969/flowgt-weekly-video.git
+git clone https://github.com/OneMoreGab/flowgt-weekly-video.git
 cd flowgt-weekly-video
 mkdir -p ~/.claude/skills && cp -r skills/weekly-video ~/.claude/skills/
 python3 -m pip install -U yt-dlp
